@@ -20,7 +20,7 @@ a{color:var(--cyan)}
 .nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
   padding:14px clamp(16px,4vw,48px);background:rgba(5,8,12,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .brand{font:700 18px var(--display);letter-spacing:.2em;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(0,229,255,.5),0 0 12px var(--amber)}
+.brand .logo{width:30px;height:30px;border-radius:50%;display:block;filter:drop-shadow(0 0 6px rgba(0,229,255,.45))}
 .nav nav{display:flex;gap:22px}
 .nav nav a{color:var(--muted);text-decoration:none;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .nav nav a:hover{color:var(--cyan)}
