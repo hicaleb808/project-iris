@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project I.R.I.S</title>
+  <meta name="description" content="Project I.R.I.S: a local, private AI voice companion with an animated cyber-eye, built on an ESP32-S3. Build log and roadmap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffb000'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top"><span class="dot"></span>I.R.I.S</a>
+    <nav>
+      <a href="#now">Status</a>
+      <a href="#how">How it works</a>
+      <a href="#log">Build log</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#hardware">Hardware</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker">// PROJECT I.R.I.S · STAGE 1</p>
+        <h1>Intelligent<br>Responsive<br>Interface System</h1>
+        <p class="lede">A pocket AI companion whose face is an animated cyber-eye. It listens, thinks and talks back, and everything it hears stays on my own network.</p>
+        <div class="status-row">
+          <span class="chip live"><span class="pulse"></span>Running hands-free in the simulator</span>
+          <span class="chip">Hardware: not yet built</span>
+        </div>
+        <p class="updated">Last updated <span id="updated"></span> · by Caleb</p>
+      </div>
+      <div class="hero-eye">
+        <canvas id="eye" width="520" height="520" aria-label="Animated I.R.I.S eye"></canvas>
+        <div class="eye-label"><span id="eye-state">IDLE</span><span class="mono">128×128 OLED · preview</span></div>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section id="now" class="block">
+      <div class="section-head">
+        <p class="kicker">// 01 · CURRENT STATUS</p>
+        <h2>What I.R.I.S can do today</h2>
+        <p class="sub">The full voice pipeline runs offline on my laptop, and the eye simulator runs the exact C++ the ESP32 will run.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><h3>Hands-free</h3><p>Wakes on "Hey Iris", keeps listening between answers, and sleeps on "Bye Iris".</p></article>
+        <article class="card"><h3>Fully local</h3><p>Whisper, Llama 3.1 8B and Kokoro all run on my own GPU. No cloud and no subscriptions.</p></article>
+        <article class="card"><h3>Living eye</h3><p>Standby, reveal, listening, thinking and a talking pulse that follows the real voice.</p></article>
+        <article class="card"><h3>Memory</h3><p>Remembers facts on request, forgets on request, and is filtered so it never invents them.</p></article>
+        <article class="card"><h3>Skills</h3><p>Timers, reminders, math, unit conversions and a read-only calendar briefing.</p></article>
+        <article class="card"><h3>Voice ID</h3><p>Recognizes its owner's voice, and guests get a private mode without personal data.</p></article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="block">
+      <div class="section-head">
+        <p class="kicker">// 02 · ARCHITECTURE</p>
+        <h2>How it works</h2>
+        <p class="sub">The device senses and speaks, and the server makes every decision. One WebSocket contract between them keeps the brain swappable, from desktop to Raspberry Pi to Jetson, with no rewiring.</p>
+      </div>
+      <div class="pipeline">
+        <div class="node"><span class="n-k">DEVICE</span><b>Mic + camera</b><small>XIAO ESP32-S3 Sense</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="n-k">HEAR</span><b>Whisper</b><small>speech-to-text</small></div>
+        <div class="arrow">→</div>
+        <div class="node accent"><span class="n-k">THINK</span><b>Llama 3.1 8B</b><small>via Ollama, plus skills and memory</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="n-k">SPEAK</span><b>Kokoro</b><small>Piper as backup</small></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="n-k">DEVICE</span><b>Speaker + eye</b><small>pulse follows loudness</small></div>
+      </div>
+      <div class="states">
+        <div><span class="s-dot idle"></span><b>Idle</b> wanders and tracks motion</div>
+        <div><span class="s-dot listen"></span><b>Listening</b> centred, pupil wide</div>
+        <div><span class="s-dot think"></span><b>Thinking</b> pupil narrows, rings spin</div>
+        <div><span class="s-dot talk"></span><b>Talking</b> iris pulses with the voice</div>
+      </div>
+      <p class="privacy"><b>Privacy by design.</b> The camera and mic only talk to my home desktop over home Wi-Fi, with no port forwarding and no cloud. Keys stay on the server and never go in the firmware.</p>
+    </section>
+
+    <!-- LOG -->
+    <section id="log" class="block">
+      <div class="section-head">
+        <p class="kicker">// 03 · BUILD LOG</p>
+        <h2>Build log</h2>
+        <p class="sub">Newest first. <span id="log-count"></span></p>
+      </div>
+      <div class="filters" id="filters"></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="block">
+      <div class="section-head">
+        <p class="kicker">// 04 · ROADMAP</p>
+        <h2>Stage 1 build order</h2>
+        <p class="sub">Each step works on its own, so only one new thing is ever being debugged.</p>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div><span id="bar-label"></span></div>
+      <ol class="roadmap" id="roadmap-list"></ol>
+      <div class="stages">
+        <div class="stage"><span class="n-k">STAGE 1</span><b>ESP32 + desktop brain</b><p>Device on Wi-Fi with the brain on my PC. In progress.</p></div>
+        <div class="stage"><span class="n-k">STAGE 2</span><b>Raspberry Pi 5</b><p>The same server moves into the deck. Works offline, with slower replies.</p></div>
+        <div class="stage"><span class="n-k">STAGE 3</span><b>Jetson Orin Nano Super</b><p>A portable GPU brain with replies in about 3 seconds.</p></div>
+        <div class="stage idea"><span class="n-k">IDEA</span><b>Robotic arm</b><p>I.R.I.S rides a 4-DOF servo arm and turns to follow me, like a desk-lamp robot.</p></div>
+      </div>
+    </section>
+
+    <!-- HARDWARE -->
+    <section id="hardware" class="block">
+      <div class="section-head">
+        <p class="kicker">// 05 · HARDWARE</p>
+        <h2>Planned parts</h2>
+        <p class="sub">Nothing bought yet. The case will be designed in SolidWorks and printed on a Bambu P1S.</p>
+      </div>
+      <table class="bom">
+        <thead><tr><th>Part</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Seeed XIAO ESP32-S3 Sense</td><td>Wi-Fi, camera, mic, 8 MB PSRAM</td></tr>
+          <tr><td>Waveshare 1.5" RGB OLED (SSD1351, 128×128)</td><td>The eye</td></tr>
+          <tr><td>NS4168 I2S amp + 3 W speaker</td><td>Voice output</td></tr>
+          <tr><td>OV2640 camera, 68° lens, 75 mm ribbon</td><td>Camera centred above the eye</td></tr>
+          <tr><td>Momentary push button</td><td>Push-to-talk backup</td></tr>
+          <tr><td>5 V USB-C supply</td><td>Feeds the amp and screen directly</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Project I.R.I.S · built by Caleb · Robotics Engineering, Arizona State University</p>
+    <p class="mono">STATUS: ONLINE</p>
+  </footer>
+
+  <script src="milestones.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

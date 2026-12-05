@@ -1,0 +1,8 @@
+# Never commit secrets or personal data
+credentials.json
+token.json
+*.npz
+iris_memory.json
+voices/
+__pycache__/
+*.wav
