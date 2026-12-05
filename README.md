@@ -34,4 +34,4 @@ Everything that changes lives in `milestones.js`:
 | `milestones.js` | The build log and roadmap data, the only file to edit for updates |
 
 ---
-Built by Caleb · Robotics Engineering, Arizona State University
+Built by Caleb Yuen · Robotics Engineering, Arizona State University
