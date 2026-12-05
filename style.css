@@ -26,7 +26,7 @@ a{color:var(--cyan)}
 .nav nav a:hover{color:var(--cyan)}
 
 main{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 60px);padding:40px 0}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;min-height:calc(100vh - 60px);padding:40px 0}
 .kicker{font:500 13px var(--mono);color:var(--cyan);letter-spacing:.12em;margin:0 0 14px}
 h1{font:700 clamp(40px,6vw,72px)/1.02 var(--display);margin:0 0 22px;text-transform:uppercase;letter-spacing:.01em}
 h1::first-line{color:var(--cyan)}
@@ -38,11 +38,11 @@ h1::first-line{color:var(--cyan)}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,229,255,.7)}100%{box-shadow:0 0 0 10px rgba(0,229,255,0)}}
 .updated{font:13px var(--mono);color:var(--muted);margin:0}
-.hero-eye{position:relative;justify-self:center;width:min(100%,480px)}
-.hero-eye canvas{width:100%;height:auto;display:block;aspect-ratio:1;border:1px solid var(--line);background:#000;
+.hero-eye{position:relative;justify-self:center;width:100%;max-width:620px}
+.hero-eye video{width:100%;height:auto;display:block;aspect-ratio:1600/1080;object-fit:cover;border:1px solid var(--line);background:#000;
   clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
-.eye-label{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--muted);margin-top:10px;letter-spacing:.08em}
-#eye-state{color:var(--cyan)}
+.eye-label{display:flex;justify-content:space-between;gap:16px;white-space:nowrap;font:500 12px var(--mono);color:var(--muted);margin-top:10px;letter-spacing:.08em}
+.eye-label span:first-child{color:var(--cyan)}
 
 .block{padding:90px 0;border-top:1px solid var(--line)}
 .section-head{max-width:760px;margin-bottom:36px}
@@ -114,7 +114,7 @@ footer .mono{color:var(--cyan)}
 
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-eye{order:-1;width:min(100%,360px)}
+  .hero-eye{order:-1}
   .cards,.stages{grid-template-columns:repeat(2,1fr)}
   .states{grid-template-columns:repeat(2,1fr)}
   .roadmap{grid-template-columns:1fr}

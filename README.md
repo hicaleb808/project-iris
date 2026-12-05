@@ -4,6 +4,8 @@
 
 The project page, with the build log and roadmap, is at **https://hicaleb808.github.io/project-iris/**
 
+![I.R.I.S eye running in the laptop simulator](assets/iris_demo.gif)
+
 ## Status (Stage 1)
 
 - The voice brain runs fully offline: Whisper → Llama 3.1 8B (Ollama) → Kokoro, with Piper as backup.

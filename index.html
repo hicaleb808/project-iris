@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="author" content="Caleb Yuen">
+  <meta property="og:title" content="Project I.R.I.S">
+  <meta property="og:description" content="A local, private AI voice companion with an animated cyber-eye, built on an ESP32-S3.">
+  <meta property="og:image" content="https://hicaleb808.github.io/project-iris/assets/iris_poster.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project I.R.I.S</title>
   <meta name="description" content="Project I.R.I.S: a local, private AI voice companion with an animated cyber-eye, built on an ESP32-S3. Build log and roadmap.">
@@ -40,8 +43,9 @@
         <p class="updated">Last updated <span id="updated"></span> · by Caleb Yuen</p>
       </div>
       <div class="hero-eye">
-        <canvas id="eye" width="520" height="520" aria-label="Animated I.R.I.S eye"></canvas>
-        <div class="eye-label"><span id="eye-state">IDLE</span><span class="mono">128×128 OLED · preview</span></div>
+        <video src="assets/iris_demo.mp4" poster="assets/iris_poster.jpg" autoplay muted loop playsinline preload="auto"
+          aria-label="I.R.I.S eye running in the laptop simulator: boot, wake, listening and colour palettes"></video>
+        <div class="eye-label"><span>LIVE FOOTAGE</span><span class="mono">Simulator · same code as the ESP32</span></div>
       </div>
     </section>
 
