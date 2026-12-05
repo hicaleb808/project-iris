@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffb000'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -35,7 +35,7 @@
       <div class="hero-text">
         <p class="kicker">// PROJECT I.R.I.S · STAGE 1</p>
         <h1>Intelligent<br>Responsive<br>Interface System</h1>
-        <p class="lede">A pocket AI companion whose face is an animated cyber-eye. It listens, thinks and talks back, and everything it hears stays on my own network.</p>
+        <p class="lede">A pocket AI companion whose face is an animated cyber-eye. It listens, thinks and talks back, and everything it hears stays on the local network.</p>
         <div class="status-row">
           <span class="chip live"><span class="pulse"></span>Running hands-free in the simulator</span>
           <span class="chip">Hardware: not yet built</span>
@@ -44,7 +44,7 @@
       </div>
       <div class="hero-eye">
         <video src="assets/iris_demo.mp4" poster="assets/iris_poster.jpg" autoplay muted loop playsinline preload="auto"
-          aria-label="I.R.I.S eye running in the laptop simulator: boot, wake, listening and colour palettes"></video>
+          aria-label="I.R.I.S eye running in the simulator: boot, wake, listening and colour palettes"></video>
         <div class="eye-label"><span>LIVE FOOTAGE</span><span class="mono">Simulator · same code as the ESP32</span></div>
       </div>
     </section>
@@ -54,11 +54,11 @@
       <div class="section-head">
         <p class="kicker">// 01 · CURRENT STATUS</p>
         <h2>What I.R.I.S can do today</h2>
-        <p class="sub">The full voice pipeline runs offline on my laptop, and the eye simulator runs the exact C++ the ESP32 will run.</p>
+        <p class="sub">The full voice pipeline runs fully offline on a local PC, and the eye simulator runs the exact C++ the ESP32 will run.</p>
       </div>
       <div class="cards">
         <article class="card"><h3>Hands-free</h3><p>Wakes on "Hey Iris", keeps listening between answers, and sleeps on "Bye Iris".</p></article>
-        <article class="card"><h3>Fully local</h3><p>Whisper, Llama 3.1 8B and Kokoro all run on my own GPU. No cloud and no subscriptions.</p></article>
+        <article class="card"><h3>Fully local</h3><p>Whisper, Llama 3.1 8B and Kokoro all run on a local GPU. No cloud and no subscriptions.</p></article>
         <article class="card"><h3>Living eye</h3><p>Standby, reveal, listening, thinking and a talking pulse that follows the real voice.</p></article>
         <article class="card"><h3>Memory</h3><p>Remembers facts on request, forgets on request, and is filtered so it never invents them.</p></article>
         <article class="card"><h3>Skills</h3><p>Timers, reminders, math, unit conversions and a read-only calendar briefing.</p></article>
@@ -90,7 +90,7 @@
         <div><span class="s-dot think"></span><b>Thinking</b> pupil narrows, rings spin</div>
         <div><span class="s-dot talk"></span><b>Talking</b> iris pulses with the voice</div>
       </div>
-      <p class="privacy"><b>Privacy by design.</b> The camera and mic only talk to my home desktop over home Wi-Fi, with no port forwarding and no cloud. Keys stay on the server and never go in the firmware.</p>
+      <p class="privacy"><b>Privacy by design.</b> The camera and mic only talk to a server on the same local network, with no port forwarding and no cloud. Keys stay on the server and never go in the firmware.</p>
     </section>
 
     <!-- LOG -->
@@ -114,10 +114,10 @@
       <div class="progress"><div class="bar" id="bar"></div><span id="bar-label"></span></div>
       <ol class="roadmap" id="roadmap-list"></ol>
       <div class="stages">
-        <div class="stage"><span class="n-k">STAGE 1</span><b>ESP32 + desktop brain</b><p>Device on Wi-Fi with the brain on my PC. In progress.</p></div>
+        <div class="stage"><span class="n-k">STAGE 1</span><b>ESP32 + desktop brain</b><p>Device on Wi-Fi with the brain on a local PC. In progress.</p></div>
         <div class="stage"><span class="n-k">STAGE 2</span><b>Raspberry Pi 5</b><p>The same server moves into the deck. Works offline, with slower replies.</p></div>
         <div class="stage"><span class="n-k">STAGE 3</span><b>Jetson Orin Nano Super</b><p>A portable GPU brain with replies in about 3 seconds.</p></div>
-        <div class="stage idea"><span class="n-k">IDEA</span><b>Robotic arm</b><p>I.R.I.S rides a 4-DOF servo arm and turns to follow me, like a desk-lamp robot.</p></div>
+        <div class="stage idea"><span class="n-k">IDEA</span><b>Robotic arm</b><p>I.R.I.S rides a 4-DOF servo arm and turns to follow the user, like a desk-lamp robot.</p></div>
       </div>
     </section>
 
@@ -126,7 +126,7 @@
       <div class="section-head">
         <p class="kicker">// 05 · HARDWARE</p>
         <h2>Planned parts</h2>
-        <p class="sub">Nothing bought yet. The case will be designed in SolidWorks and printed on a Bambu P1S.</p>
+        <p class="sub">Nothing bought yet. The case will be 3D printed.</p>
       </div>
       <table class="bom">
         <thead><tr><th>Part</th><th>Role</th></tr></thead>
@@ -143,11 +143,11 @@
   </main>
 
   <footer>
-    <p>Project I.R.I.S · built by Caleb Yuen · Robotics Engineering, Arizona State University</p>
+    <p>Project I.R.I.S · built by Caleb Yuen</p>
     <p class="mono">STATUS: ONLINE</p>
   </footer>
 
-  <script src="milestones.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="milestones.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

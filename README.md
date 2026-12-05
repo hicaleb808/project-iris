@@ -4,7 +4,7 @@
 
 The project page, with the build log and roadmap, is at **https://hicaleb808.github.io/project-iris/**
 
-![I.R.I.S eye running in the laptop simulator](assets/iris_demo.gif)
+![I.R.I.S eye running in the simulator](assets/iris_demo.gif)
 
 ## Status (Stage 1)
 
@@ -36,4 +36,4 @@ Everything that changes lives in `milestones.js`:
 | `milestones.js` | The build log and roadmap data, the only file to edit for updates |
 
 ---
-Built by Caleb Yuen · Robotics Engineering, Arizona State University
+Built by Caleb Yuen
